@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cruise Booking - Login</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="login-body">
+  <div class="ocean-background"></div>
+  
+  <div class="login-container">
+    <div class="login-header">
+      <div class="ship-icon">⚓</div>
+      <h1>Mariana Cruise Login</h1>
+      <p class="tagline">Set Sail on Your Dream Cruise</p>
+    </div>
+
+    <form class="login-form" onsubmit="loginUser(event)" id="login-form">
+      <div class="form-group-login">
+        <label for="username">
+          <span class="field-icon">👤</span> Username
+        </label>
+        <input 
+          type="text" 
+          id="username" 
+          placeholder="Enter your username" 
+          required
+          class="login-input"
+        >
+      </div>
+
+      <div class="form-group-login">
+        <label for="password">
+          <span class="field-icon">🔐</span> Password
+        </label>
+        <input 
+          type="password" 
+          id="password" 
+          placeholder="Enter your password" 
+          required
+          class="login-input"
+        >
+      </div>
+
+      <button type="submit" class="btn-login-primary">
+        <span>🚢 Set Sail</span>
+      </button>
+    </form>
+
+    <p id="message" class="login-message"></p>
+
+    <div class="login-footer">
+      <p>Don't have an account? <a href="#">Start your journey</a></p>
+              <button type="button" onclick="registerUser(event)" class="btn-login-primary">
+  📝                                                                  Register
+            </button>
+    </div>
+  </div>
+
+  <script src="./login.js"></script>
+</body>
+</html>

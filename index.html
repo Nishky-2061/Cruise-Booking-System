@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boat Booking System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; color: black;">
+        <h2>Mariana Cruise Booking</h2>
+        <div style="color: black; font-size: 25px;">
+          Welcome, <span id="user-name"></span>
+          <button onclick="logout()" style="size : 25px;">Logout</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('seats')">
+          View Seats
+        </button>
+        <button class="tab-btn" onclick="showTab('book')">Book Seat</button>
+        <button class="tab-btn" onclick="showTab('meal')">Add Meal</button>
+        <button class="tab-btn" onclick="showTab('cancel')">
+          Cancel Booking
+        </button>
+        <button class="tab-btn" onclick="showTab('booking')">
+          View Booking
+        </button>
+        <button class="tab-btn" onclick="showTab('predict')">Prediction</button>
+      </nav>
+
+      <div id="seats-tab" class="tab-content active">
+        <h2>Available Seats</h2>
+        <button onclick="loadSeats()" class="btn-primary">Load Seats</button>
+        <div id="seats-container" class="seats-grid"></div>
+      </div>
+
+      <div id="book-tab" class="tab-content">
+        <h2>Book a Seat</h2>
+        <form id="book-form" onsubmit="bookSeat(event)">
+          <div class="form-group">
+            <label for="book-seat-id">Seat ID:</label>
+            <input type="number" id="book-seat-id" required min="1" max="20" />
+          </div>
+          <div class="form-group">
+            <label for="book-user-name">Passenger Name:</label>
+            <input type="text" id="book-user-name" required />
+          </div>
+          <button type="submit" class="btn-primary">Book Seat</button>
+        </form>
+        <div id="book-result"></div>
+      </div>
+
+      <div id="meal-tab" class="tab-content">
+        <h2>Add Meal to Booking</h2>
+        <form id="meal-form" onsubmit="addMeal(event)">
+          <div class="form-group">
+            <label for="meal-seat-id">Seat ID:</label>
+            <input type="number" id="meal-seat-id" required min="1" max="20" />
+          </div>
+          <div class="form-group">
+            <label for="meal-choice">Meal Choice:</label>
+          <select id="meal-choice" required>
+            <option value="">Select Meal</option>
+
+            <!-- 🟢 Main Course - Vegetarian -->
+            <optgroup label="Main Course - Vegetarian">
+              <option value="Veg Thali">Veg Thali - ₹150</option>
+              <option value="Deluxe Veg Thali">Deluxe Veg Thali - ₹250</option>
+              <option value="Paneer Meal">Paneer Meal - ₹200</option>
+              <option value="Veg Biryani">Veg Biryani - ₹180</option>
+              <option value="South Indian Meal">South Indian Meal - ₹120</option>
+              <option value="Jain Meal">Jain Meal - ₹160</option>
+              <option value="Salad Bowl">Salad Bowl - ₹100</option>
+            </optgroup>
+
+            <!-- 🔴 Main Course - Non-Vegetarian -->
+            <optgroup label="Main Course - Non-Vegetarian">
+              <option value="Non-Veg Thali">Non-Veg Thali - ₹250</option>
+              <option value="Chicken Biryani">Chicken Biryani - ₹300</option>
+              <option value="Chicken Curry Meal">Chicken Curry Meal - ₹280</option>
+              <option value="Butter Chicken">Butter Chicken - ₹320</option>
+              <option value="Fish Curry Meal">Fish Curry Meal - ₹300</option>
+              <option value="Egg Curry Meal">Egg Curry Meal - ₹180</option>
+              <option value="Mutton Curry Meal">Mutton Curry Meal - ₹350</option>
+            </optgroup>
+
+            <!-- 🟡 Snacks -->
+            <optgroup label="Snacks & Light Meals">
+              <option value="Snacks">Snacks - ₹100</option>
+              <option value="Sandwich Combo">Sandwich Combo - ₹120</option>
+              <option value="Burger & Fries">Burger & Fries - ₹150</option>
+              <option value="Pizza Combo">Pizza Combo - ₹180</option>
+              <option value="Pasta Meal">Pasta Meal - ₹170</option>
+            </optgroup>
+
+            <!-- 🟣 Premium -->
+            <optgroup label="Premium / Luxury Meals">
+              <option value="Luxury Meal">Luxury Meal - ₹500</option>
+              <option value="Continental Meal">Continental Meal - ₹450</option>
+              <option value="Chinese Combo">Chinese Combo - ₹400</option>
+              <option value="BBQ Meal">BBQ Meal - ₹550</option>
+              <option value="Seafood Platter">Seafood Platter - ₹600</option>
+            </optgroup>
+
+          </select>
+          </div>
+          <button type="submit" class="btn-primary">Add Meal</button>
+        </form>
+        <div id="meal-result"></div>
+      </div>
+
+      <div id="cancel-tab" class="tab-content">
+        <h2>Cancel Booking</h2>
+        <form id="cancel-form" onsubmit="cancelBooking(event)">
+          <div class="form-group">
+            <label for="cancel-seat-id">Seat ID:</label>
+            <input
+              type="number"
+              id="cancel-seat-id"
+              required
+              min="1"
+              max="20"
+            />
+          </div>
+          <button type="submit" class="btn-danger">Cancel Booking</button>
+        </form>
+        <div id="cancel-result"></div>
+      </div>
+
+      <div id="booking-tab" class="tab-content">
+        <h2>View Booking Details</h2>
+        <form id="booking-form" onsubmit="getBooking(event)">
+          <div class="form-group">
+            <label for="view-seat-id">Seat ID:</label>
+            <input type="number" id="view-seat-id" required min="1" max="20" />
+          </div>
+          <button type="submit" class="btn-primary">Get Booking Details</button>
+        </form>
+        <div id="booking-result"></div>
+      </div>
+
+      <div id="predict-tab" class="tab-content">
+        <h2>Booking Confirmation Prediction</h2>
+        <form id="predict-form" onsubmit="getPrediction(event)">
+          <div class="form-group">
+            <label for="days-left">Days Left:</label>
+            <input type="number" id="days-left" required min="0" />
+          </div>
+          <div class="form-group">
+            <label for="waiting-pos">Waiting List Position:</label>
+            <input type="number" id="waiting-pos" required min="1" />
+          </div>
+          <button type="submit" class="btn-primary">Get Prediction</button>
+        </form>
+        <div id="predict-result"></div>
+      </div>
+      
+      <div id="messages" class="messages"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
